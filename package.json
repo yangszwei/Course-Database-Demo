@@ -1,28 +1,30 @@
 {
-  "name": "ntunhsatm",
-  "version": "1.0.0",
-  "description": "create a HTTP Server to demostrate an ATM database",
-  "main": "server.js",
+  "private": true,
+  "name": "ntunhs-atm",
+  "version": "0.1.0",
+  "description": "An HTTP Server to demonstrate an ATM database",
+  "license": "MIT",
+  "author": "C.Y. Lien",
+  "contributors": [
+    "Si-Wei Yang"
+  ],
+  "type": "module",
   "scripts": {
-    "build": "node ./app/server.js"
+    "dev": "concurrently -n 'node,vite' -c 'green,blue' 'npm run -w backend dev' 'npm run -w frontend dev'",
+    "format": "npm run --workspaces format",
+    "lint": "npm run --workspaces lint",
+    "test": "vitest"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "vitest": "^3.2.4"
   },
   "keywords": [
     "Database",
     "NTUNHS"
-  ],
-  "author": "C.Y. Lien",
-  "license": "ISC",
-  "dependencies": {
-    "async": "^2.6.1",
-    "clean": "^4.0.2",
-    "cookie-parser": "^1.4.4",
-    "ejs": "^2.6.1",
-    "express": "^4.17.0",
-    "express-session": "^1.16.1",
-    "fs": "0.0.1-security",
-    "moment": "^2.23.0",
-    "mssql": "^4.3.0",
-    "passport": "^0.4.0",
-    "passport-local": "^1.0.0"
-  }
+  ]
 }
